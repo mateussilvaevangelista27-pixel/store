@@ -1,0 +1,16 @@
+# fly.toml entry generated for pixelstore by JARVIS
+
+app = "pixelstore"
+primary_region = "gru"
+
+[build]
+  [build.args]
+    BUILD_COMMAND = "pip install -r requirements.txt"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
